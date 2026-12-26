@@ -1,0 +1,24 @@
+[Adblock Plus 2.0]
+! Title: ManMo mobile - Manhuagui
+! Version: 1.1
+||sitemaji.com^$domain=m.manhuagui.com
+||exdynsrv.com^$domain=m.manhuagui.com
+||exoclick.com^$domain=m.manhuagui.com
+||doubleclick.net^$domain=m.manhuagui.com
+||googlesyndication.com^$domain=m.manhuagui.com
+||googleadservices.com^$domain=m.manhuagui.com
+||googletagservices.com^$domain=m.manhuagui.com
+||popads.net^$domain=m.manhuagui.com
+||popcash.net^$domain=m.manhuagui.com
+||adsterra.com^$domain=m.manhuagui.com
+||adskeeper.com^$domain=m.manhuagui.com
+||taboola.com^$domain=m.manhuagui.com
+||outbrain.com^$domain=m.manhuagui.com
+m.manhuagui.com##.sitemaji_banner
+m.manhuagui.com##[class*="sitemaji_banner_"]
+m.manhuagui.com##[id^="sitemaji"]
+m.manhuagui.com##ins.adsbygoogle
+m.manhuagui.com##ins.adsbyexoclick
+m.manhuagui.com##.ad-banner
+m.manhuagui.com##.ad-container
+m.manhuagui.com##[data-ad-slot]

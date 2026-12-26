@@ -47,14 +47,15 @@ dialog{color:var(--ink);background:var(--paper);border:1px solid var(--line);bor
 <input id=query type=search placeholder="搜尋漫畫名稱" aria-label="搜尋書名">
 <section id=online>
 <div class=row><a id=find class=primary target=_blank rel="noopener noreferrer">搜尋漫畫櫃</a><a href="https://m.manhuagui.com/update/" target=_blank rel="noopener noreferrer">最近更新 ↗</a></div>
-<div class=guide><small>漫墨　/　手機閱讀模式</small><h1>一頁看全，跨頁分半</h1>
-<p>在 Safari 的漫畫章節頁啟用「漫墨閱讀」，即可收起網站介面，切換整頁、滿寬與分跨頁。</p>
-<button class=primary id=copy>複製閱讀書籤</button>
-<details id=how><summary>如何設定 Safari 書籤？</summary>
-<ol><li>用 Safari 開啟本頁，點「分享」→「加入書籤」，名稱填「漫墨閱讀」。</li><li>按上方「複製閱讀書籤」。打開 Safari 書籤清單，長按剛才的書籤，選「編輯」，把網址整段換成複製的內容。</li><li>進入漫畫櫃手機版章節，等圖片出現再點這個書籤。換章後如已退出，重新點書籤。</li></ol>
-<p>點中間隱藏工具列，預設右至左，點左側或往右滑看下一頁。可雙指縮放。若瀏覽器限制書籤腳本，可使用支援使用者腳本的 Safari 擴充功能載入<a href="reader.user.js">閱讀腳本</a>。</p></details></div>
+<div class=guide><small>漫墨 1.1　/　閱讀與廣告過濾</small><h1>一頁看全，跨頁分半</h1>
+<p>在漫畫櫃手機版點「漫墨閱讀」書籤，隱藏本頁廣告。章節頁會同時開啟整頁、滿寬與跨頁閱讀。</p>
+<button class=primary id=copy>複製防廣告閱讀書籤</button>
+<details id=how><summary>首次設定或更新 Safari 書籤</summary>
+<ol><li>用 Safari 開啟本頁，點「分享」→「加入書籤」，名稱填「漫墨閱讀」。</li><li>按上方「複製防廣告閱讀書籤」。打開 Safari 書籤清單，長按剛才的書籤，選「編輯」，把網址整段換成複製的內容。</li><li>進入漫畫櫃手機版章節，等圖片出現再點這個書籤。進入新頁後需再點一次。舊版書籤請重新複製貼上。</li></ol>
+<p>點中間隱藏工具列，預設右至左，點左側或往右滑看下一頁。可雙指縮放。若瀏覽器限制書籤腳本，可使用支援使用者腳本的 Safari 擴充功能載入<a href="reader.user.js">閱讀腳本</a>。</p></details>
+<details><summary>如何自動過濾？</summary><p>已安裝支援使用者腳本的瀏覽器擴充功能時，可載入<a href="./reader.user.js">漫墨腳本 1.1</a>，只授權手機版漫畫櫃，即可在換頁時自動啟用。</p><p>書籤只能處理目前頁面，無法阻止先前已載入的內容。若要在載入前攔截已知廣告網域，可將<a href="./manmo-filter.txt">這份規則的網址</a>加入支援 Adblock Plus 格式的內容阻擋器。</p></details></div>
 <div class=row style="justify-content:space-between"><h2>章節捷徑</h2><button id=bookmark>＋ 儲存網址</button></div>
-<div id=links></div><small>從漫畫櫃複製章節網址後貼到這裡。網站不允許內嵌，線上連結會開啟原站，可能含廣告。</small>
+<div id=links></div><small>從漫畫櫃複製章節網址後貼到這裡。線上連結會開啟原站，需在該頁啟用書籤或腳本。</small>
 </section>
 <section id=library hidden><div id=resume></div>
 <div id=empty hidden><svg viewBox="0 0 210 140" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M16 127h178"/><g transform="rotate(-12 70 125)"><rect x="43" y="19" width="28" height="106" rx="4"/><path d="M43 32h28M43 39h28M43 112h28"/><path stroke="var(--red)" stroke-width="7" d="M57 48v40"/></g><rect x="77" y="8" width="35" height="118" rx="4"/><path d="M77 25h35M77 107h35M77 114h35"/><path fill="var(--red)" stroke="none" d="m94 41 10 16-10 16-10-16z"/><g transform="rotate(18 145 121)"><rect x="119" y="34" width="26" height="92" rx="3"/><path d="M119 48h26M119 110h26M119 55h26"/></g><path stroke="var(--red)" d="M25 44 13 39M37 21 30 9M178 69l13-9M180 80h17"/></svg>
