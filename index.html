@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5ef"><meta name="apple-mobile-web-app-capable" content="yes"><link rel=manifest href="./manifest.webmanifest"><link rel=apple-touch-icon href="./icon.png"><title>漫墨</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--paper:#f7f5ef;--ink:#1c2329;--grey:#656763;--line:#d9d7ce;--red:#ae3d25;--soft:#eeeae0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--paper:#181a1d;--ink:#fffaf1;--grey:#c2c1bb;--line:#444;--red:#ff9577;--soft:#26292e;color-scheme:dark}}
+body{margin:0;font:16px -apple-system,BlinkMacSystemFont,"Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink)}
+main{margin:auto;max-width:900px;padding:calc(20px + env(safe-area-inset-top)) 5% calc(45px + env(safe-area-inset-bottom))}
+header,.row,nav,.tools{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;padding-bottom:16px;border-bottom:2px solid}
+.brand{font:900 29px serif;letter-spacing:.08em;display:flex;align-items:center;gap:9px}
+.brand img{width:36px;border-radius:10px}
+button,.primary{font:inherit;color:inherit;background:none;min-height:44px;border:none;padding:0 12px;cursor:pointer;border-radius:10px;touch-action:manipulation}
+button:active,.primary:active{opacity:.6}
+.primary{background:var(--ink);color:var(--paper);font-weight:650;display:inline-flex;align-items:center;justify-content:center;padding:0 18px}
+nav{gap:22px;margin-top:10px;border-bottom:1px solid var(--line)}
+nav button{padding:0;font-weight:650;border-radius:0;color:var(--grey)}
+nav button[aria-current=true]{color:var(--red);border-bottom:3px solid}
+#query{margin:20px 0 10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;font:inherit;color:inherit}
+h2{font-size:19px;margin:22px 0 12px}h1{font:700 25px serif;margin:18px 0 8px}
+small,p{color:var(--grey);line-height:1.7}small{font-size:13px}p{font-size:15px}
+#empty{text-align:center;padding:4vh 0 2vh}#empty svg{width:180px}#empty p{margin:8px auto 20px;max-width:290px}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(144px,45%),1fr));gap:21px 15px}
+.tile{min-width:0}.cover,.hero{width:100%;padding:0;display:block;text-align:left}.cover img{width:100%;aspect-ratio: .72;object-fit:cover;border-radius:5px;box-shadow:0 4px 9px #0002;background:var(--soft)}
+strong{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.tile strong{margin-top:8px}
+.tile .row, .tools{justify-content:space-between}.tile .row button{padding:0 7px;letter-spacing:2px}.hero{display:flex;align-items:center;background:var(--soft);overflow:hidden;gap:18px;padding:12px}
+.hero img{width:85px;height:112px;object-fit:cover;border-radius:4px}.hero div{flex:1;min-width:0;padding-right:10px}.hero strong{font-size:18px;margin:7px 0}
+progress{width:100%;height:5px;accent-color:var(--red);display:block;margin-top:10px}
+#external{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--red);font-weight:600;text-decoration:none;padding:10px 12px 10px 0;display:inline-block}
+#reader{position:fixed;inset:0;background:#101113;color:white;z-index:5;height:100dvh}
+#sheet{width:100%;height:100%;overflow:auto;display:flex;overscroll-behavior:none}
+#page{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-touch-callout:none}
+#sheet.wide #page{height:auto;margin:auto 0;object-fit:initial}
+.tools{position:absolute;left:0;right:0;background:#111e;padding:8px max(12px,env(safe-area-inset-left)) 8px max(12px,env(safe-area-inset-right));z-index:6}
+.top{top:0;padding-top:calc(7px + env(safe-area-inset-top))}.bottom{bottom:0;display:block;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.bottom .row{justify-content:space-between}.tools button{padding:0 6px;font-size:15px;white-space:nowrap}
+#slider{width:100%;accent-color:#f79c74;min-height:27px}
+#notice{position:fixed;top:44%;left:50%;transform:translate(-50%,-50%);padding:13px;background:#111e;color:white;border-radius:9px;z-index:9;text-align:center;min-width:210px}
+dialog{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;width:min(90%,400px);padding:18px}dialog::backdrop{background:#0008}dialog button{width:100%;border-top:1px solid var(--line);border-radius:0}
+[hidden]{display:none!important}
+.guide{margin:24px 0 18px;padding:22px 20px;background:var(--soft);border-left:4px solid var(--red);border-radius:4px 14px 14px 4px}.guide h1{margin-top:9px;font-size:23px}.guide small{color:var(--red);font-weight:700}.guide p{margin-top:10px}summary{margin-top:16px;font-weight:600;cursor:pointer}ol{padding-left:22px;font-size:15px;line-height:1.7}li{margin-bottom:8px}nav{justify-content:space-between;gap:5px}nav button{font-size:15px}#links a{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#find{flex:1}#online>.row:first-child{margin-top:5px}#copy{width:100%}</style>
+<main>
+<header><div class=brand><img src="icon.png" alt="">漫墨</div><button class=primary id=add>＋ 匯入漫畫</button></header>
+<input id=file type=file hidden multiple>
+<nav><button aria-current=true>線上閱讀</button><button>書庫</button><button>收藏</button><button>最近閱讀</button></nav>
+<input id=query type=search placeholder="搜尋漫畫名稱" aria-label="搜尋書名">
+<section id=online>
+<div class=row><a id=find class=primary target=_blank rel="noopener noreferrer">搜尋漫畫櫃</a><a href="https://m.manhuagui.com/update/" target=_blank rel="noopener noreferrer">最近更新 ↗</a></div>
+<div class=guide><small>漫墨　/　手機閱讀模式</small><h1>一頁看全，跨頁分半</h1>
+<p>在 Safari 的漫畫章節頁啟用「漫墨閱讀」，即可收起網站介面，切換整頁、滿寬與分跨頁。</p>
+<button class=primary id=copy>複製閱讀書籤</button>
+<details id=how><summary>如何設定 Safari 書籤？</summary>
+<ol><li>用 Safari 開啟本頁，點「分享」→「加入書籤」，名稱填「漫墨閱讀」。</li><li>按上方「複製閱讀書籤」。打開 Safari 書籤清單，長按剛才的書籤，選「編輯」，把網址整段換成複製的內容。</li><li>進入漫畫櫃手機版章節，等圖片出現再點這個書籤。換章後如已退出，重新點書籤。</li></ol>
+<p>點中間隱藏工具列，預設右至左，點左側或往右滑看下一頁。可雙指縮放。若瀏覽器限制書籤腳本，可使用支援使用者腳本的 Safari 擴充功能載入<a href="reader.user.js">閱讀腳本</a>。</p></details></div>
+<div class=row style="justify-content:space-between"><h2>章節捷徑</h2><button id=bookmark>＋ 儲存網址</button></div>
+<div id=links></div><small>從漫畫櫃複製章節網址後貼到這裡。網站不允許內嵌，線上連結會開啟原站，可能含廣告。</small>
+</section>
+<section id=library hidden><div id=resume></div>
+<div id=empty hidden><svg viewBox="0 0 210 140" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M16 127h178"/><g transform="rotate(-12 70 125)"><rect x="43" y="19" width="28" height="106" rx="4"/><path d="M43 32h28M43 39h28M43 112h28"/><path stroke="var(--red)" stroke-width="7" d="M57 48v40"/></g><rect x="77" y="8" width="35" height="118" rx="4"/><path d="M77 25h35M77 107h35M77 114h35"/><path fill="var(--red)" stroke="none" d="m94 41 10 16-10 16-10-16z"/><g transform="rotate(18 145 121)"><rect x="119" y="34" width="26" height="92" rx="3"/><path d="M119 48h26M119 110h26M119 55h26"/></g><path stroke="var(--red)" d="M25 44 13 39M37 21 30 9M178 69l13-9M180 80h17"/></svg>
+<h1>收藏你的第一本漫畫</h1><p>從「檔案」選擇 CBZ、ZIP 或一組圖片。書籍和進度只保存在這台裝置。</p><button class=primary id=pick>選取檔案</button></div>
+<h2 id=heading></h2><div id=shelf></div>
+</section><div id=external><small id=offline>正在準備書庫…</small></div></main>
+<dialog id=menu><strong id=selected></strong><p id=details></p><button id=star></button><button id=rename>重新命名</button><button id=remove style="color:var(--red)">刪除離線副本</button><button id=cancel>取消</button></dialog>
+<section id=reader hidden>
+<div id=sheet><img id=page alt="漫畫頁"></div>
+<div class="tools top"><button id=back>‹ 書庫</button><strong id=title></strong><button id=fit>滿寬</button></div>
+<div class="tools bottom"><input id=slider type=range min=1 aria-label="跳頁"><div class=row><button id=prev>上一頁</button><span id=number></span><button id=dir>左至右</button><button id=next>下一頁</button></div></div>
+</section><div id=notice hidden role=status></div>
+<script src="zip.js"></script><script src="app.js"></script></html>
